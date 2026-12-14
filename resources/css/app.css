@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@source "../views";
+@source "../js";
+
+/* TEE Properties palette: deep pine, warm brass, a chalky mist for the page.
+   The default Tailwind colours are switched off so only these exist. */
+@theme {
+    --color-*: initial;
+
+    --color-white: #ffffff;
+    --color-black: #000000;
+    --color-transparent: transparent;
+    --color-current: currentColor;
+
+    --color-mist: #f1f5f3;
+    --color-paper: #fbfcfb;
+    --color-line: #dbe5e2;
+    --color-line-strong: #c3d3cf;
+
+    --color-pine-50: #edf4f2;
+    --color-pine-100: #d5e6e4;
+    --color-pine-200: #aacdc9;
+    --color-pine-300: #78aeaa;
+    --color-pine-500: #2e8088;
+    --color-pine-600: #1f6a71;
+    --color-pine-700: #14595e;
+    --color-pine-800: #0f4a4f;
+    --color-pine-900: #0e3b3f;
+    --color-pine-950: #082a2d;
+
+    --color-brass-50: #fbf6e8;
+    --color-brass-100: #f3e8c8;
+    --color-brass-300: #e0c37a;
+    --color-brass-500: #c9a24b;
+    --color-brass-600: #ae862f;
+    --color-brass-700: #876620;
+
+    --color-brick-50: #fbeeea;
+    --color-brick-100: #f4d4cb;
+    --color-brick-500: #b4513c;
+    --color-brick-600: #9b4230;
+
+    --color-moss-50: #e9f4ec;
+    --color-moss-100: #cfe6d6;
+    --color-moss-500: #3e8e5b;
+    --color-moss-600: #2f7447;
+
+    --color-ink: #12302f;
+    --color-ink-soft: #3d5755;
+    --color-ink-muted: #667f7c;
+    --color-ink-faint: #93a8a5;
+
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
+
+    --radius-field: 0.625rem;
+    --radius-panel: 1rem;
+}
+
+@layer base {
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--font-sans); }
+    h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+    :focus-visible { outline: 2px solid var(--color-brass-500); outline-offset: 2px; }
+    ::selection { background: var(--color-brass-100); }
+    [x-cloak] { display: none; }
+}
+
+@layer components {
+    .field {
+        @apply w-full rounded-field border border-line-strong bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-faint transition;
+    }
+    .field:focus { @apply border-pine-500 outline-none; box-shadow: 0 0 0 3px rgb(46 128 136 / 0.18); }
+    .field:disabled { @apply bg-mist text-ink-muted; }
+    .label { @apply mb-1 block text-sm font-medium text-ink-soft; }
+    .error-text { @apply mt-1 text-xs text-brick-500; }
+
+    .btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-field px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+    }
+    .btn-primary { @apply bg-pine-700 text-white hover:bg-pine-800 active:bg-pine-900; }
+    .btn-brass { @apply bg-brass-500 text-pine-950 hover:bg-brass-600 hover:text-white; }
+    .btn-quiet { @apply border border-line-strong bg-white text-ink-soft hover:border-pine-300 hover:text-pine-700; }
+    .btn-danger { @apply bg-brick-500 text-white hover:bg-brick-600; }
+    .btn-ghost { @apply text-ink-soft hover:bg-pine-50 hover:text-pine-700; }
+    .btn-sm { @apply px-2.5 py-1.5 text-xs; }
+
+    .panel { @apply rounded-panel border border-line bg-white; }
+    .panel-title { @apply font-display text-base font-bold text-ink; }
+    .chip { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium; }
+}
+
+/* Loading shimmer */
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.skeleton {
+    background: linear-gradient(90deg, #e6eeeb 25%, #f4f8f6 50%, #e6eeeb 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+    border-radius: 0.5rem;
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spin { animation: spin-slow 0.8s linear infinite; }
+
+/* The one flourish: the milestone track fills like a measured line being drawn. */
+@keyframes track-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.track-fill { transform-origin: left center; animation: track-draw 0.9s cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton, .spin, .track-fill { animation: none; }
+    * { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }

@@ -1,0 +1,52 @@
+
+# Secrets and environment (never commit these)
+.env
+.env.*
+!.env.example
+auth.json
+
+# Dependencies
+/vendor
+/node_modules
+
+# Built assets (rebuild with npm run build)
+/public/build
+/public/hot
+/public/storage
+/storage/pail
+
+# Uploads made through the admin (keep the folder only)
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Local database
+*.sqlite
+*.sqlite-journal
+*.sqlite3
+
+# Laravel runtime files
+/storage/*.key
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+!/storage/**/.gitignore
+/bootstrap/cache/*.php
+.phpunit.result.cache
+/.phpunit.cache
+/coverage
+
+# Editors and operating systems
+.idea/
+.vscode/
+.fleet/
+.zed/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Packages and logs
+npm-debug.log*
+yarn-error.log
+Homestead.json
+Homestead.yaml
