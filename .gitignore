@@ -10,7 +10,6 @@ auth.json
 /node_modules
 
 # Built assets (rebuild with npm run build)
-/public/build
 /public/hot
 /public/storage
 /storage/pail

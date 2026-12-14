@@ -1,0 +1,294 @@
+{
+  "_AttachmentList-B_gkodky.js": {
+    "file": "assets/AttachmentList-B_gkodky.js",
+    "name": "AttachmentList",
+    "imports": [
+      "resources/js/app.js",
+      "_Modal-B0_guL7F.js"
+    ]
+  },
+  "_Chart-DpKCM023.js": {
+    "file": "assets/Chart-DpKCM023.js",
+    "name": "Chart",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_CredentialsModal-NrSd4ejq.js": {
+    "file": "assets/CredentialsModal-NrSd4ejq.js",
+    "name": "CredentialsModal",
+    "imports": [
+      "resources/js/app.js",
+      "_Modal-B0_guL7F.js"
+    ]
+  },
+  "_EmptyState-RRtitmZ3.js": {
+    "file": "assets/EmptyState-RRtitmZ3.js",
+    "name": "EmptyState",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_Hint-VCanWWnS.js": {
+    "file": "assets/Hint-VCanWWnS.js",
+    "name": "Hint",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_Modal-B0_guL7F.js": {
+    "file": "assets/Modal-B0_guL7F.js",
+    "name": "Modal",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_PageHeader-7Gb_1pyk.js": {
+    "file": "assets/PageHeader-7Gb_1pyk.js",
+    "name": "PageHeader",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_PriorityFlag-CzTLGRva.js": {
+    "file": "assets/PriorityFlag-CzTLGRva.js",
+    "name": "PriorityFlag",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_ProgressBar-D57KtzFE.js": {
+    "file": "assets/ProgressBar-D57KtzFE.js",
+    "name": "ProgressBar",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_ProjectForm-WDuk8SBl.js": {
+    "file": "assets/ProjectForm-WDuk8SBl.js",
+    "name": "ProjectForm",
+    "imports": [
+      "resources/js/app.js",
+      "_Modal-B0_guL7F.js"
+    ]
+  },
+  "_StatusBadge-DZcAdN27.js": {
+    "file": "assets/StatusBadge-DZcAdN27.js",
+    "name": "StatusBadge",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_TaskForm-BKNPYxlY.js": {
+    "file": "assets/TaskForm-BKNPYxlY.js",
+    "name": "TaskForm",
+    "imports": [
+      "resources/js/app.js",
+      "_Modal-B0_guL7F.js"
+    ]
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BRA12Dnn.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/Pages/Admin/Users/Index.vue": {
+    "file": "assets/Index-C1YP2P5v.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Admin/Users/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_Modal-B0_guL7F.js",
+      "_PageHeader-7Gb_1pyk.js",
+      "_EmptyState-RRtitmZ3.js",
+      "_Hint-VCanWWnS.js",
+      "_CredentialsModal-NrSd4ejq.js"
+    ]
+  },
+  "resources/js/Pages/Admin/Users/Show.vue": {
+    "file": "assets/Show-DQz3J7q6.js",
+    "name": "Show",
+    "src": "resources/js/Pages/Admin/Users/Show.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_Chart-DpKCM023.js",
+      "_Modal-B0_guL7F.js",
+      "_ProgressBar-D57KtzFE.js",
+      "_StatusBadge-DZcAdN27.js",
+      "_EmptyState-RRtitmZ3.js",
+      "_CredentialsModal-NrSd4ejq.js"
+    ]
+  },
+  "resources/js/Pages/Auth/Login.vue": {
+    "file": "assets/Login-xa-fLxhX.js",
+    "name": "Login",
+    "src": "resources/js/Pages/Auth/Login.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/Pages/Calendar/Index.vue": {
+    "file": "assets/Index-CTaQIkcc.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Calendar/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PageHeader-7Gb_1pyk.js",
+      "_StatusBadge-DZcAdN27.js",
+      "_Hint-VCanWWnS.js"
+    ]
+  },
+  "resources/js/Pages/Dashboard/Admin.vue": {
+    "file": "assets/Admin-C6ZkZQzc.js",
+    "name": "Admin",
+    "src": "resources/js/Pages/Dashboard/Admin.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_Chart-DpKCM023.js",
+      "_PageHeader-7Gb_1pyk.js",
+      "_EmptyState-RRtitmZ3.js",
+      "_Hint-VCanWWnS.js"
+    ]
+  },
+  "resources/js/Pages/Dashboard/Employee.vue": {
+    "file": "assets/Employee-Bc9crJ8I.js",
+    "name": "Employee",
+    "src": "resources/js/Pages/Dashboard/Employee.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PageHeader-7Gb_1pyk.js",
+      "_Hint-VCanWWnS.js",
+      "_ProgressBar-D57KtzFE.js",
+      "_PriorityFlag-CzTLGRva.js",
+      "_EmptyState-RRtitmZ3.js"
+    ]
+  },
+  "resources/js/Pages/Messages/Index.vue": {
+    "file": "assets/Index-DJmxvBXp.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Messages/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "resources/js/Pages/Notifications/Index.vue": {
+    "file": "assets/Index-CgrzSnHo.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Notifications/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PageHeader-7Gb_1pyk.js",
+      "_EmptyState-RRtitmZ3.js"
+    ]
+  },
+  "resources/js/Pages/Profile/Edit.vue": {
+    "file": "assets/Edit-NfpWX5vl.js",
+    "name": "Edit",
+    "src": "resources/js/Pages/Profile/Edit.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PageHeader-7Gb_1pyk.js"
+    ]
+  },
+  "resources/js/Pages/Projects/Index.vue": {
+    "file": "assets/Index-DCGiGY92.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Projects/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PageHeader-7Gb_1pyk.js",
+      "_ProgressBar-D57KtzFE.js",
+      "_StatusBadge-DZcAdN27.js",
+      "_PriorityFlag-CzTLGRva.js",
+      "_EmptyState-RRtitmZ3.js",
+      "_ProjectForm-WDuk8SBl.js",
+      "_Hint-VCanWWnS.js"
+    ]
+  },
+  "resources/js/Pages/Projects/Show.vue": {
+    "file": "assets/Show-sBJYt1Im.js",
+    "name": "Show",
+    "src": "resources/js/Pages/Projects/Show.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_ProgressBar-D57KtzFE.js",
+      "_StatusBadge-DZcAdN27.js",
+      "_PriorityFlag-CzTLGRva.js",
+      "_EmptyState-RRtitmZ3.js",
+      "_ProjectForm-WDuk8SBl.js",
+      "_TaskForm-BKNPYxlY.js",
+      "_Modal-B0_guL7F.js",
+      "_AttachmentList-B_gkodky.js"
+    ]
+  },
+  "resources/js/Pages/Tasks/Index.vue": {
+    "file": "assets/Index-DgTG9e9w.js",
+    "name": "Index",
+    "src": "resources/js/Pages/Tasks/Index.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_PageHeader-7Gb_1pyk.js",
+      "_ProgressBar-D57KtzFE.js",
+      "_StatusBadge-DZcAdN27.js",
+      "_PriorityFlag-CzTLGRva.js",
+      "_EmptyState-RRtitmZ3.js",
+      "_TaskForm-BKNPYxlY.js",
+      "_Hint-VCanWWnS.js"
+    ]
+  },
+  "resources/js/Pages/Tasks/Show.vue": {
+    "file": "assets/Show-DNuT5mJM.js",
+    "name": "Show",
+    "src": "resources/js/Pages/Tasks/Show.vue",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.js",
+      "_StatusBadge-DZcAdN27.js",
+      "_PriorityFlag-CzTLGRva.js",
+      "_TaskForm-BKNPYxlY.js",
+      "_Modal-B0_guL7F.js",
+      "_AttachmentList-B_gkodky.js",
+      "_Hint-VCanWWnS.js"
+    ]
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-OI9GN5Q1.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/Admin/Users/Index.vue",
+      "resources/js/Pages/Admin/Users/Show.vue",
+      "resources/js/Pages/Auth/Login.vue",
+      "resources/js/Pages/Calendar/Index.vue",
+      "resources/js/Pages/Dashboard/Admin.vue",
+      "resources/js/Pages/Dashboard/Employee.vue",
+      "resources/js/Pages/Messages/Index.vue",
+      "resources/js/Pages/Notifications/Index.vue",
+      "resources/js/Pages/Profile/Edit.vue",
+      "resources/js/Pages/Projects/Index.vue",
+      "resources/js/Pages/Projects/Show.vue",
+      "resources/js/Pages/Tasks/Index.vue",
+      "resources/js/Pages/Tasks/Show.vue"
+    ],
+    "css": [
+      "assets/app-BRA12Dnn.css"
+    ]
+  }
+}
