@@ -10,11 +10,11 @@ const emit = defineEmits(['close']);
 const page = usePage();
 const isAdmin = computed(() => page.props.auth.user.is_admin);
 const editing = computed(() => !!props.project);
-const swatches = ['#14595E', '#2E8088', '#C9A24B', '#B4513C', '#3E8E5B', '#0E3B3F', '#876620', '#78AEAA'];
+const swatches = ['#ED1E24', '#050708', '#3C3C42', '#9B9FA6', '#9D1015', '#FF7D82', '#3E8E5B', '#5D5D65'];
 
 const blank = () => ({
     name: props.project?.name ?? '', description: props.project?.description ?? '', status: props.project?.status ?? 'active', priority: props.project?.priority ?? 'medium',
-    color: props.project?.color ?? '#14595E', start_date: props.project?.start_date ?? '', due_date: props.project?.due_date ?? '', member_ids: props.project?.members?.map((m) => m.id) ?? [],
+    color: props.project?.color ?? '#ED1E24', start_date: props.project?.start_date ?? '', due_date: props.project?.due_date ?? '', member_ids: props.project?.members?.map((m) => m.id) ?? [],
 });
 const form = useForm(blank());
 watch(() => props.show, (v) => { if (v) { form.defaults(blank()); form.reset(); form.clearErrors(); } });

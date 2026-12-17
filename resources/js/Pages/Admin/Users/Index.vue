@@ -146,7 +146,7 @@ const run = () => {
                 <p v-if="form.errors.password" class="error-text">{{ form.errors.password }}</p>
             </div>
             <label class="flex items-start gap-2.5 text-sm text-ink-soft sm:col-span-2">
-                <input v-model="form.email_login" type="checkbox" class="mt-0.5 h-4 w-4 accent-pine-700" />
+                <input v-model="form.email_login" type="checkbox" class="mt-0.5 h-4 w-4 accent-brass-500" />
                 <span>Email the login details too <span class="text-ink-muted">(only works once mail is set up on the server — you’ll always get a copy to share yourself)</span></span>
             </label>
         </form>

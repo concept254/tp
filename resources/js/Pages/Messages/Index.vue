@@ -4,6 +4,8 @@ import { Head } from '@inertiajs/vue3';
 import Icon from '@/Components/Icon.vue';
 import Avatar from '@/Components/Avatar.vue';
 import Spinner from '@/Components/Spinner.vue';
+import Logo from '@/Components/Logo.vue';
+import ShieldLoader from '@/Components/ShieldLoader.vue';
 import { refreshPulse } from '@/lib/pulse';
 import { fmtTime, timeAgo } from '@/lib/format';
 import { toast, errorMessage } from '@/lib/toast';
@@ -91,15 +93,15 @@ watch(active, () => (body.value = ''));
             <div class="border-b border-line p-4"><h1 class="mb-3 flex items-center gap-2 text-xl font-bold"><Icon name="message-square" class="text-pine-600" />Messages</h1><div class="relative"><Icon name="search" :size="16" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-faint" /><input v-model="q" class="field !pl-9" placeholder="Find a colleague" aria-label="Find a colleague" /></div></div>
             <div class="scroll-thin min-h-0 flex-1 overflow-y-auto p-2">
                 <button class="flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition" :class="active === 'team' ? 'bg-pine-50' : 'hover:bg-paper'" @click="select('team')">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pine-900 text-brass-300"><Icon name="hash" /></span>
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pine-950"><Logo variant="mark" on-dark class="h-4 w-auto" /></span>
                     <span class="min-w-0 flex-1"><span class="flex items-center justify-between"><span class="font-semibold">Team channel</span><span v-if="teamInfo.last_at" class="text-[11px] text-ink-faint">{{ timeAgo(teamInfo.last_at) }}</span></span><span class="block truncate text-xs text-ink-muted">{{ teamInfo.last_message ?? 'Everyone is here' }}</span></span>
-                    <span v-if="teamInfo.unread" class="rounded-full bg-brass-500 px-1.5 text-[11px] font-bold text-pine-950">{{ teamInfo.unread }}</span>
+                    <span v-if="teamInfo.unread" class="rounded-full bg-brass-500 px-1.5 text-[11px] font-bold text-white">{{ teamInfo.unread }}</span>
                 </button>
                 <p class="px-3 pb-1 pt-4 text-xs font-medium text-ink-muted">Direct messages</p>
                 <button v-for="p in filtered" :key="p.id" class="flex w-full items-center gap-3 rounded-xl p-2.5 text-left transition" :class="active === String(p.id) ? 'bg-pine-50' : 'hover:bg-paper'" @click="select(p.id)">
                     <Avatar :user="p" :size="40" presence />
                     <span class="min-w-0 flex-1"><span class="flex items-center justify-between gap-2"><span class="truncate font-semibold">{{ p.name }}</span><span v-if="p.last_at" class="shrink-0 text-[11px] text-ink-faint">{{ timeAgo(p.last_at) }}</span></span><span class="block truncate text-xs text-ink-muted">{{ p.last_message ?? p.job_title ?? 'Say hello' }}</span></span>
-                    <span v-if="p.unread" class="rounded-full bg-brass-500 px-1.5 text-[11px] font-bold text-pine-950">{{ p.unread }}</span>
+                    <span v-if="p.unread" class="rounded-full bg-brass-500 px-1.5 text-[11px] font-bold text-white">{{ p.unread }}</span>
                 </button>
                 <p v-if="!filtered.length" class="px-3 py-6 text-center text-sm text-ink-muted">No one found.</p>
             </div>
@@ -109,11 +111,11 @@ watch(active, () => (body.value = ''));
         <section class="flex min-h-0 flex-col" :class="showThread ? 'flex' : 'hidden lg:flex'">
             <header class="flex items-center gap-3 border-b border-line px-4 py-3">
                 <button class="btn btn-ghost !p-1.5 lg:hidden" aria-label="Back to conversations" @click="showThread = false"><Icon name="chevron-left" /></button>
-                <span v-if="current?.team" class="flex h-10 w-10 items-center justify-center rounded-xl bg-pine-900 text-brass-300"><Icon name="hash" /></span><Avatar v-else :user="current" :size="40" presence />
+                <span v-if="current?.team" class="flex h-10 w-10 items-center justify-center rounded-xl bg-pine-950"><Logo variant="mark" on-dark class="h-4 w-auto" /></span><Avatar v-else :user="current" :size="40" presence />
                 <div class="min-w-0"><p class="truncate font-bold">{{ current?.name }}</p><p class="truncate text-xs text-ink-muted">{{ current?.team ? 'Everyone in the company can read and post here' : current?.is_online ? 'Online now' : current?.job_title ?? 'Direct message' }}</p></div>
             </header>
             <div ref="scroller" class="scroll-thin min-h-0 flex-1 space-y-1 overflow-y-auto bg-mist/60 px-4 py-4">
-                <div v-if="loading" class="flex h-full items-center justify-center"><Spinner label="Loading conversation" /></div>
+                <div v-if="loading" class="flex h-full items-center justify-center"><ShieldLoader :size="36" label="Loading conversation" /></div>
                 <div v-else-if="!rows.length" class="flex h-full flex-col items-center justify-center text-center text-sm text-ink-muted"><span class="mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-pine-500"><Icon name="message-plus" :size="26" /></span>No messages yet. Start the conversation.</div>
                 <template v-else v-for="r in rows" :key="r.key">
                     <p v-if="r.divider" class="py-3 text-center text-xs font-medium text-ink-muted">{{ r.divider }}</p>

@@ -125,7 +125,7 @@ onMounted(async () => {
                     <Hint v-if="!t.milestones.length" id="no-milestones" title="No milestones yet.">Add the steps this task needs. Each one you complete moves the percentage forward. Until then progress follows the status.</Hint>
                     <ul v-if="t.milestones.length" class="divide-y divide-line rounded-xl border border-line">
                         <li v-for="m in t.milestones" :key="m.id" class="group flex items-center gap-3 px-3.5 py-2.5">
-                            <button class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition" :class="m.is_done ? 'border-brass-500 bg-brass-500 text-pine-950' : 'border-line-strong text-transparent hover:border-pine-500'" :aria-label="m.is_done ? `Reopen ${m.title}` : `Complete ${m.title}`" :disabled="toggling === m.id" @click="toggle(m)">
+                            <button class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition" :class="m.is_done ? 'border-brass-500 bg-brass-500 text-white' : 'border-line-strong text-transparent hover:border-pine-500'" :aria-label="m.is_done ? `Reopen ${m.title}` : `Complete ${m.title}`" :disabled="toggling === m.id" @click="toggle(m)">
                                 <Icon v-if="toggling === m.id" name="loader" spin :size="13" class="!text-pine-600" /><Icon v-else name="check" :size="14" />
                             </button>
                             <div class="min-w-0 flex-1">

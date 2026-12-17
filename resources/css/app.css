@@ -3,8 +3,11 @@
 @source "../views";
 @source "../js";
 
-/* TEE Properties palette: deep pine, warm brass, a chalky mist for the page.
-   The default Tailwind colours are switched off so only these exist. */
+/* TEE Properties brand: signal red, black and neutral greys (taken from the logo).
+   The default Tailwind colours are switched off so only these exist.
+   Token names are kept from the first version so every component picks up the new brand:
+   pine  = black / charcoal / grey scale     brass = TEE red scale
+   brick = danger (a shade deeper than the brand red so errors stay readable) */
 @theme {
     --color-*: initial;
 
@@ -13,43 +16,43 @@
     --color-transparent: transparent;
     --color-current: currentColor;
 
-    --color-mist: #f1f5f3;
-    --color-paper: #fbfcfb;
-    --color-line: #dbe5e2;
-    --color-line-strong: #c3d3cf;
+    --color-mist: #f4f4f5;
+    --color-paper: #fafafa;
+    --color-line: #e4e4e7;
+    --color-line-strong: #d2d2d7;
 
-    --color-pine-50: #edf4f2;
-    --color-pine-100: #d5e6e4;
-    --color-pine-200: #aacdc9;
-    --color-pine-300: #78aeaa;
-    --color-pine-500: #2e8088;
-    --color-pine-600: #1f6a71;
-    --color-pine-700: #14595e;
-    --color-pine-800: #0f4a4f;
-    --color-pine-900: #0e3b3f;
-    --color-pine-950: #082a2d;
+    --color-pine-50: #f4f4f5;
+    --color-pine-100: #e7e7ea;
+    --color-pine-200: #d0d0d5;
+    --color-pine-300: #a3a3ab;
+    --color-pine-500: #5d5d65;
+    --color-pine-600: #3c3c42;
+    --color-pine-700: #222226;
+    --color-pine-800: #171719;
+    --color-pine-900: #0c0d0e;
+    --color-pine-950: #050708;
 
-    --color-brass-50: #fbf6e8;
-    --color-brass-100: #f3e8c8;
-    --color-brass-300: #e0c37a;
-    --color-brass-500: #c9a24b;
-    --color-brass-600: #ae862f;
-    --color-brass-700: #876620;
+    --color-brass-50: #fff1f1;
+    --color-brass-100: #fddcdd;
+    --color-brass-300: #ff7d82;
+    --color-brass-500: #ed1e24;
+    --color-brass-600: #c9161c;
+    --color-brass-700: #9d1015;
 
-    --color-brick-50: #fbeeea;
-    --color-brick-100: #f4d4cb;
-    --color-brick-500: #b4513c;
-    --color-brick-600: #9b4230;
+    --color-brick-50: #fdecec;
+    --color-brick-100: #fad2d3;
+    --color-brick-500: #c9161c;
+    --color-brick-600: #a8121a;
 
     --color-moss-50: #e9f4ec;
     --color-moss-100: #cfe6d6;
     --color-moss-500: #3e8e5b;
     --color-moss-600: #2f7447;
 
-    --color-ink: #12302f;
-    --color-ink-soft: #3d5755;
-    --color-ink-muted: #667f7c;
-    --color-ink-faint: #93a8a5;
+    --color-ink: #111214;
+    --color-ink-soft: #3f4247;
+    --color-ink-muted: #6b7077;
+    --color-ink-faint: #9b9fa6;
 
     --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
     --font-sans: "Public Sans", "Segoe UI", system-ui, sans-serif;
@@ -71,7 +74,7 @@
     .field {
         @apply w-full rounded-field border border-line-strong bg-white px-3 py-2 text-sm text-ink placeholder:text-ink-faint transition;
     }
-    .field:focus { @apply border-pine-500 outline-none; box-shadow: 0 0 0 3px rgb(46 128 136 / 0.18); }
+    .field:focus { @apply border-brass-500 outline-none; box-shadow: 0 0 0 3px rgb(237 30 36 / 0.16); }
     .field:disabled { @apply bg-mist text-ink-muted; }
     .label { @apply mb-1 block text-sm font-medium text-ink-soft; }
     .error-text { @apply mt-1 text-xs text-brick-500; }
@@ -79,11 +82,11 @@
     .btn {
         @apply inline-flex items-center justify-center gap-2 rounded-field px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
     }
-    .btn-primary { @apply bg-pine-700 text-white hover:bg-pine-800 active:bg-pine-900; }
-    .btn-brass { @apply bg-brass-500 text-pine-950 hover:bg-brass-600 hover:text-white; }
-    .btn-quiet { @apply border border-line-strong bg-white text-ink-soft hover:border-pine-300 hover:text-pine-700; }
+    .btn-primary { @apply bg-brass-500 text-white hover:bg-brass-600 active:bg-brass-700; }
+    .btn-brass { @apply bg-pine-900 text-white hover:bg-pine-700; }
+    .btn-quiet { @apply border border-line-strong bg-white text-ink-soft hover:border-brass-500 hover:text-brass-600; }
     .btn-danger { @apply bg-brick-500 text-white hover:bg-brick-600; }
-    .btn-ghost { @apply text-ink-soft hover:bg-pine-50 hover:text-pine-700; }
+    .btn-ghost { @apply text-ink-soft hover:bg-pine-50 hover:text-brass-600; }
     .btn-sm { @apply px-2.5 py-1.5 text-xs; }
 
     .panel { @apply rounded-panel border border-line bg-white; }
@@ -94,7 +97,7 @@
 /* Loading shimmer */
 @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 .skeleton {
-    background: linear-gradient(90deg, #e6eeeb 25%, #f4f8f6 50%, #e6eeeb 75%);
+    background: linear-gradient(90deg, #e8e8eb 25%, #f5f5f6 50%, #e8e8eb 75%);
     background-size: 200% 100%;
     animation: shimmer 1.6s linear infinite;
     border-radius: 0.5rem;
@@ -112,3 +115,10 @@
 }
 
 .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-strong) transparent; }
+
+/* The shield loader: the three triangles of the TEE mark light up one after another. */
+@keyframes shield-beat { 0%, 100% { opacity: .18; transform: translateY(0); } 30% { opacity: 1; } }
+.shield-a, .shield-b, .shield-c { animation: shield-beat 1.5s ease-in-out infinite; }
+.shield-b { animation-delay: .25s; }
+.shield-c { animation-delay: .5s; }
+@media (prefers-reduced-motion: reduce) { .shield-a, .shield-b, .shield-c { animation: none; } }

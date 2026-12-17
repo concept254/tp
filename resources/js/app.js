@@ -15,6 +15,8 @@ createInertiaApp({
     },
     setup({ el, App, props, plugin }) {
         createApp({ render: () => h(App, props) }).use(plugin).mount(el);
+        const boot = document.getElementById('boot');
+        if (boot) { boot.classList.add('done'); setTimeout(() => boot.remove(), 450); }
     },
-    progress: { color: '#c9a24b', showSpinner: false },
+    progress: { color: '#ed1e24', showSpinner: false },
 });

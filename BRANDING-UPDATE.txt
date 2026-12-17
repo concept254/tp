@@ -1,0 +1,13 @@
+TEE Properties rebrand (red / black logo colours)
+
+1. Unzip this folder over your project (C:\Users\User\Herd\tp), replacing files when asked.
+   Only branding files are included; your .env and data are not touched.
+2. In the project folder run:
+      php artisan migrate        (moves existing project colours onto the new brand colours)
+      npm run build
+3. Refresh the browser with Ctrl+Shift+R. You should see the shield favicon and the red/black theme.
+4. Send it to the server:
+      git add -A
+      git commit -m "TEE brand colours and logo"
+      git push
+   then on the server:   cd ~/domains/tp.b-w-h.biz/tp && bash deploy.sh

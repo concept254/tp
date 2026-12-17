@@ -4,7 +4,7 @@ import { Chart, LineController, BarController, DoughnutController, LineElement, 
 
 Chart.register(LineController, BarController, DoughnutController, LineElement, BarElement, ArcElement, PointElement, CategoryScale, LinearScale, Tooltip, Legend, Filler);
 Chart.defaults.font.family = '"Public Sans", system-ui, sans-serif';
-Chart.defaults.color = '#667f7c';
+Chart.defaults.color = '#6b7077';
 
 const props = defineProps({ type: String, data: Object, options: { type: Object, default: () => ({}) }, height: { type: Number, default: 240 } });
 const canvas = ref(null);

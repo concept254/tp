@@ -24,7 +24,7 @@ class DemoSeeder extends Seeder
 
         $project = Project::firstOrCreate(['name' => 'Riverside Block A refurbishment'], [
             'description' => 'Repaint, re-tile and re-wire the ground floor units before the new tenancy cycle.',
-            'status' => 'active', 'priority' => 'high', 'color' => '#14595E', 'start_date' => now()->subDays(12), 'due_date' => now()->addDays(30), 'created_by' => $admin->id,
+            'status' => 'active', 'priority' => 'high', 'color' => '#ED1E24', 'start_date' => now()->subDays(12), 'due_date' => now()->addDays(30), 'created_by' => $admin->id,
         ]);
         $project->members()->syncWithoutDetaching($people->pluck('id')->push($admin->id)->all());
 

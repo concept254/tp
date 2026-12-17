@@ -24,7 +24,7 @@ const inset = computed(() => `${50 / Math.max(total.value, 1)}%`);
                 <div class="track-fill h-full rounded-full bg-brass-500" :style="{ width: fillPct + '%' }" />
             </div>
             <div v-for="(m, i) in milestones" :key="m.id" class="relative z-10 flex flex-1 flex-col items-center">
-                <span class="flex h-[33px] w-[33px] items-center justify-center rounded-full border-[3px] transition" :class="m.is_done ? 'border-brass-500 bg-brass-500 text-pine-950' : 'border-pine-200 bg-white text-ink-faint'">
+                <span class="flex h-[33px] w-[33px] items-center justify-center rounded-full border-[3px] transition" :class="m.is_done ? 'border-brass-500 bg-brass-500 text-white' : 'border-pine-200 bg-white text-ink-faint'">
                     <Icon v-if="m.is_done" name="check" :size="15" />
                     <span v-else class="text-[11px] font-bold">{{ i + 1 }}</span>
                 </span>

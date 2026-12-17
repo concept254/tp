@@ -62,7 +62,7 @@ const drop = (key) => { const t = list.value.find((x) => x.id === dragging.value
         <select v-model="project" class="field !w-auto" aria-label="Filter by project"><option value="">All projects</option><option value="none">Standalone only</option><option v-for="p in projects" :key="p.id" :value="p.id">{{ p.name }}</option></select>
         <select v-if="view === 'list'" v-model="status" class="field !w-auto" aria-label="Filter by status"><option value="">Any status</option><option v-for="(s, k) in STATUS" :key="k" :value="k">{{ s.label }}</option></select>
         <select v-if="users.length" v-model="who" class="field !w-auto" aria-label="Filter by person"><option value="">Everyone</option><option v-for="u in users" :key="u.id" :value="u.id">{{ u.name }}</option></select>
-        <label class="flex items-center gap-2 text-sm text-ink-soft"><input v-model="overdueOnly" type="checkbox" class="h-4 w-4 accent-pine-700" />Overdue only</label>
+        <label class="flex items-center gap-2 text-sm text-ink-soft"><input v-model="overdueOnly" type="checkbox" class="h-4 w-4 accent-brass-500" />Overdue only</label>
     </div>
 
     <div v-if="!shown.length" class="panel"><EmptyState icon="clipboard-check" :title="list.length ? 'No tasks match these filters' : 'No tasks yet'" :text="list.length ? 'Clear a filter to see more.' : 'Create a task to get started. Add milestones and progress will track itself.'"><button v-if="!list.length" class="btn btn-primary" @click="creating = true">Create a task</button></EmptyState></div>

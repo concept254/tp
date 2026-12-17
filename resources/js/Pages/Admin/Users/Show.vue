@@ -39,9 +39,9 @@ const tiles = computed(() => [
 
 const chart = computed(() => ({
     labels: props.daily.map((d) => fmtDate(d.date, false)),
-    datasets: [{ label: 'Daily notes', data: props.daily.map((d) => d.updates), backgroundColor: '#2e8088', borderRadius: 4 }],
+    datasets: [{ label: 'Daily notes', data: props.daily.map((d) => d.updates), backgroundColor: '#ed1e24', borderRadius: 4 }],
 }));
-const chartOpts = { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 7 } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#e6eeeb' } } } };
+const chartOpts = { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 7 } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#ececef' } } } };
 </script>
 
 <template>

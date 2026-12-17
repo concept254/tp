@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue';
 const props = defineProps({ user: Object, size: { type: Number, default: 32 }, presence: Boolean });
-const tones = ['bg-pine-700 text-white', 'bg-brass-500 text-pine-950', 'bg-pine-500 text-white', 'bg-brass-300 text-pine-950', 'bg-pine-900 text-brass-300'];
+const tones = ['bg-pine-900 text-white', 'bg-brass-500 text-white', 'bg-pine-600 text-white', 'bg-brass-100 text-brass-700', 'bg-pine-950 text-brass-300'];
 const initials = computed(() => (props.user?.name ?? '?').split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase());
 const tone = computed(() => tones[(props.user?.id ?? 0) % tones.length]);
 </script>

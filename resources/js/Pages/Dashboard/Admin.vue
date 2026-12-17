@@ -7,6 +7,7 @@ import Chart from '@/Components/Chart.vue';
 import PageHeader from '@/Components/PageHeader.vue';
 import ProgressBar from '@/Components/ProgressBar.vue';
 import Spinner from '@/Components/Spinner.vue';
+import ShieldLoader from '@/Components/ShieldLoader.vue';
 import EmptyState from '@/Components/EmptyState.vue';
 import Hint from '@/Components/Hint.vue';
 import { actionIcon } from '@/lib/icons';
@@ -35,28 +36,28 @@ const tiles = computed(() => [
     { label: 'Waiting for review', value: props.stats.in_review, icon: 'eye', tone: 'bg-brass-100 text-brass-700' },
 ]);
 
-const gridColor = '#e6eeeb';
+const gridColor = '#ececef';
 const timeline = computed(() => data.value && {
     labels: data.value.timeline.map((d) => fmtDate(d.date, false)),
     datasets: [
-        { label: 'Tasks completed', data: data.value.timeline.map((d) => d.completed), borderColor: '#3e8e5b', backgroundColor: 'rgba(62,142,91,.12)', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
-        { label: 'Tasks created', data: data.value.timeline.map((d) => d.created), borderColor: '#c9a24b', tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
-        { label: 'Daily notes logged', data: data.value.timeline.map((d) => d.updates), borderColor: '#2e8088', borderDash: [5, 4], tension: 0.35, pointRadius: 0, borderWidth: 2 },
+        { label: 'Tasks completed', data: data.value.timeline.map((d) => d.completed), borderColor: '#050708', backgroundColor: 'rgba(5,7,8,.06)', fill: true, tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+        { label: 'Tasks created', data: data.value.timeline.map((d) => d.created), borderColor: '#ed1e24', tension: 0.35, pointRadius: 0, borderWidth: 2.5 },
+        { label: 'Daily notes logged', data: data.value.timeline.map((d) => d.updates), borderColor: '#9b9fa6', borderDash: [5, 4], tension: 0.35, pointRadius: 0, borderWidth: 2 },
     ],
 });
 const lineOpts = { interaction: { mode: 'index', intersect: false }, plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } }, scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: gridColor } } } };
 
 const statusChart = computed(() => data.value && {
     labels: data.value.status.map((s) => STATUS[s.status].label),
-    datasets: [{ data: data.value.status.map((s) => s.count), backgroundColor: ['#c3d3cf', '#2e8088', '#c9a24b', '#3e8e5b'], borderWidth: 0 }],
+    datasets: [{ data: data.value.status.map((s) => s.count), backgroundColor: ['#d2d2d7', '#3c3c42', '#ed1e24', '#3e8e5b'], borderWidth: 0 }],
 });
 const donutOpts = { cutout: '68%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } } };
 
 const workload = computed(() => data.value && {
     labels: data.value.people.map((p) => p.name.split(' ')[0]),
     datasets: [
-        { label: 'Open', data: data.value.people.map((p) => p.open - p.overdue), backgroundColor: '#2e8088', borderRadius: 4 },
-        { label: 'Overdue', data: data.value.people.map((p) => p.overdue), backgroundColor: '#b4513c', borderRadius: 4 },
+        { label: 'Open', data: data.value.people.map((p) => p.open - p.overdue), backgroundColor: '#111214', borderRadius: 4 },
+        { label: 'Overdue', data: data.value.people.map((p) => p.overdue), backgroundColor: '#ed1e24', borderRadius: 4 },
     ],
 });
 const barOpts = { plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } }, scales: { x: { stacked: true, grid: { display: false } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0 }, grid: { color: gridColor } } } };
@@ -86,7 +87,7 @@ const topScore = computed(() => Math.max(1, ...(data.value?.people.map((p) => p.
             <div class="flex items-center gap-2"><Spinner v-if="loading" :size="16" /><div class="flex rounded-lg border border-line-strong bg-white p-0.5"><button v-for="d in [7, 14, 30, 90]" :key="d" class="rounded-md px-2.5 py-1 text-xs font-semibold transition" :class="days === d ? 'bg-pine-700 text-white' : 'text-ink-soft hover:bg-pine-50'" @click="days = d">{{ d }} days</button></div></div>
         </div>
 
-        <div v-if="loading && !data" class="grid gap-5 p-5 lg:grid-cols-[2fr_1fr]"><div class="skeleton h-60" /><div class="skeleton h-60" /></div>
+        <div v-if="loading && !data" class="flex h-72 items-center justify-center"><ShieldLoader label="Gathering the numbers…" /></div>
         <div v-else-if="data" class="p-5" :class="{ 'opacity-60 transition': loading }">
             <div class="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 <div v-for="s in [{ l: 'Tasks completed', v: data.totals.completed, i: 'circle-check' }, { l: 'Tasks created', v: data.totals.created, i: 'clipboard-list' }, { l: 'Daily notes', v: data.totals.updates, i: 'history' }, { l: 'Hours logged', v: data.totals.hours, i: 'timer' }]" :key="s.l" class="rounded-xl bg-mist px-4 py-3"><p class="flex items-center gap-1.5 text-xs text-ink-muted"><Icon :name="s.i" :size="14" />{{ s.l }}</p><p class="font-display text-xl font-bold">{{ s.v }}</p></div>

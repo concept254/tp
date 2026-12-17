@@ -1,4 +1,5 @@
 <script setup>
+import Logo from '@/Components/Logo.vue';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { Link, router, usePage } from '@inertiajs/vue3';
 import Icon from '@/Components/Icon.vue';
@@ -69,17 +70,18 @@ const logout = () => router.post('/logout');
     <div class="min-h-screen lg:flex">
         <!-- Sidebar -->
         <div v-if="menuOpen" class="fixed inset-0 z-30 bg-pine-950/50 lg:hidden" @click="menuOpen = false" />
-        <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-pine-900 text-pine-100 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" :class="menuOpen ? 'translate-x-0' : '-translate-x-full'">
-            <div class="flex items-center gap-3 px-5 pb-4 pt-6">
-                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brass-500 text-pine-950"><Icon name="building" :size="22" /></span>
-                <div class="leading-tight"><p class="font-display text-lg font-bold text-white">TEE Properties</p><p class="text-xs text-pine-300">Work portal</p></div>
-            </div>
-            <nav class="scroll-thin flex-1 space-y-1 overflow-y-auto px-3 py-3" aria-label="Main">
+        <aside class="fixed inset-y-0 left-0 z-40 flex w-64 flex-col overflow-hidden bg-pine-950 text-pine-100 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0" :class="menuOpen ? 'translate-x-0' : '-translate-x-full'">
+            <Logo variant="mark" on-dark class="pointer-events-none absolute -bottom-8 -right-16 w-72 opacity-[0.07]" />
+            <Link href="/dashboard" class="relative flex items-center gap-3 px-5 pb-4 pt-6" aria-label="TEE Properties home">
+                <Logo variant="mark" on-dark class="h-9 w-auto shrink-0" />
+                <div class="leading-none"><p class="font-display text-[1.65rem] font-extrabold tracking-tight text-brass-500">TEE</p><p class="mt-1 text-[10px] font-semibold tracking-[0.26em] text-pine-200">PROPERTIES</p></div>
+            </Link>
+            <nav class="scroll-thin relative flex-1 space-y-1 overflow-y-auto px-3 py-3" aria-label="Main">
                 <Link v-for="item in nav.main" :key="item.href" :href="item.href" class="group relative flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition" :class="isActive(item.match) ? 'bg-pine-800 text-white' : 'text-pine-200 hover:bg-pine-800/60 hover:text-white'">
                     <span v-if="isActive(item.match)" class="absolute -left-3 top-2 h-6 w-1 rounded-r bg-brass-500" />
                     <Icon :name="item.icon" :class="isActive(item.match) ? 'text-brass-300' : 'text-pine-300 group-hover:text-brass-300'" />
                     <span class="flex-1">{{ item.label }}</span>
-                    <span v-if="item.badge" class="rounded-full bg-brass-500 px-1.5 text-[11px] font-bold text-pine-950">{{ item.badge }}</span>
+                    <span v-if="item.badge" class="rounded-full bg-brass-500 px-1.5 text-[11px] font-bold text-white">{{ item.badge }}</span>
                 </Link>
                 <template v-if="nav.admin.length">
                     <p class="px-3 pb-1 pt-5 text-xs font-medium text-pine-300/80">Administration</p>

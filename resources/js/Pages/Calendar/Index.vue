@@ -47,7 +47,7 @@ const selectedLabel = computed(() => new Date(`${selected.value}T00:00:00`).toLo
                         <span v-for="t in (byDay[c.date] ?? []).slice(0, 2)" :key="t.id" class="truncate rounded px-1.5 py-0.5 text-[11px] font-medium" :class="t.is_overdue ? 'bg-brick-100 text-brick-600' : t.status === 'done' ? 'bg-moss-100 text-moss-600 line-through' : 'bg-pine-100 text-pine-800'">{{ t.title }}</span>
                         <span v-if="(byDay[c.date] ?? []).length > 2" class="px-1 text-[11px] text-ink-muted">+{{ byDay[c.date].length - 2 }} more</span>
                     </span>
-                    <span class="mt-auto flex flex-wrap gap-0.5 sm:hidden"><span v-for="t in (byDay[c.date] ?? []).slice(0, 4)" :key="t.id" class="h-1.5 w-1.5 rounded-full" :style="{ background: t.project?.color ?? '#14595e' }" /></span>
+                    <span class="mt-auto flex flex-wrap gap-0.5 sm:hidden"><span v-for="t in (byDay[c.date] ?? []).slice(0, 4)" :key="t.id" class="h-1.5 w-1.5 rounded-full" :style="{ background: t.project?.color ?? '#ed1e24' }" /></span>
                 </button>
             </div>
         </div>
